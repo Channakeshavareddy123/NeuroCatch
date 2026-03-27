@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>🦋 Animal Catch Adventure</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- AUDIO ELEMENTS -->
+    <audio id="catchSound" src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_8a5fe0e76e.mp3?filename=success-fanfare-trumpets-6185.mp3" preload="auto"></audio>
+    <audio id="bombSound"  src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b36e05856.mp3?filename=negative_beeps-6008.mp3" preload="auto"></audio>
+
+    <div class="appHeader">
+        <div class="header-inner">
+            <span class="header-logo">🦋</span>
+            <h1>Animal Catch Adventure</h1>
+            <span class="header-badge">AI Powered</span>
+        </div>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen">
+        <div class="loginCard">
+            <div class="login-emoji">🌟</div>
+            <h2>Welcome, Explorer!</h2>
+            <input id="childName" placeholder="Enter Your Name" maxlength="20">
+            <button class="btn-primary" onclick="startGame()">🚀 Start Adventure</button>
+            <button class="btn-secondary" onclick="showPreviousGames()">📜 Previous Games</button>
+            <div id="previousGames" class="prev-games"></div>
+        </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="gameScreen" style="display:none">
+
+        <!-- STATS -->
+        <div class="statsGrid">
+            <div class="card"><div class="card-icon">👤</div><h3>Player</h3><p id="player">-</p></div>
+            <div class="card"><div class="card-icon">⏱️</div><h3>Time</h3><p><span id="timer">60</span>s</p></div>
+            <div class="card"><div class="card-icon">⭐</div><h3>Level</h3><p id="level">1</p></div>
+            <div class="card"><div class="card-icon">🏆</div><h3>Score</h3><p id="score">0</p></div>
+            <div class="card"><div class="card-icon">⚡</div><h3>Reaction</h3><p><span id="reaction">0.0</span>s</p></div>
+            <div class="card"><div class="card-icon">🎯</div><h3>Accuracy</h3><p><span id="accuracy">0</span>%</p></div>
+        </div>
+
+        <!-- COMBO & STREAK BANNER -->
+        <div id="comboBanner" class="combo-banner hidden">
+            <span id="comboText">🔥 COMBO x2!</span>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="controls">
+            <button class="ctrl-btn" onclick="pauseGame()">⏸ Pause</button>
+            <button class="ctrl-btn" onclick="restartGame()">🔄 Restart</button>
+            <button class="ctrl-btn danger" onclick="quitGame()">❌ Quit</button>
+        </div>
+
+        <!-- GAME AREA -->
+        <div id="gameArea">
+            <div id="pauseOverlay" class="pause-overlay hidden">
+                <div class="pause-box">
+                    <h2>⏸ Paused</h2>
+                    <button class="btn-primary" onclick="pauseGame()">▶ Resume</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- POWER UP MESSAGE -->
+        <div id="powerupMsg" class="powerup-msg hidden"></div>
+
+        <!-- ANALYTICS -->
+        <h2 class="analyticsTitle">📊 Performance Analytics</h2>
+        <div class="chartGrid">
+            <div class="chartCard"><h3>🎮 RL Difficulty</h3><canvas id="difficultyChart"></canvas></div>
+            <div class="chartCard"><h3>⚡ Reaction Time</h3><canvas id="reactionChart"></canvas></div>
+            <div class="chartCard"><h3>🏆 Score Progress</h3><canvas id="rewardChart"></canvas></div>
+            <div class="chartCard"><h3>🎯 Accuracy</h3><canvas id="accuracyChart"></canvas></div>
+        </div>
+
+        <!-- RL AGENT PANEL -->
+        <h2 class="analyticsTitle">🤖 RL Agent Debug</h2>
+        <div class="agentPanel">
+            <div class="agent-row"><span class="agent-label">🧠 Agent State</span><span class="agent-value" id="agentState">Idle</span></div>
+            <div class="agent-row"><span class="agent-label">📈 Difficulty</span><span class="agent-value" id="agentDifficulty">1</span></div>
+            <div class="agent-row"><span class="agent-label">💰 Last Reward</span><span class="agent-value" id="agentReward">0</span></div>
+            <div class="agent-row"><span class="agent-label">🎯 Decision</span><span class="agent-value" id="agentDecision">Waiting</span></div>
+            <div class="agent-row"><span class="agent-label">🔥 Combo</span><span class="agent-value" id="agentCombo">0</span></div>
+            <div class="agent-row"><span class="agent-label">💡 Tip</span><span class="agent-value tip" id="agentTip">Keep playing!</span></div>
+        </div>
+
+        <div style="text-align:center">
+            <button class="reportBtn" onclick="downloadReport()">📄 Download Session Report</button>
+        </div>
+    </div>
+
+    <!-- CELEBRATION OVERLAY -->
+    <div id="celebrationOverlay" style="display:none">
+        <div class="celebration-box">
+            <h1>🎉 Amazing Job! 🎉</h1>
+            <div id="finalStats" class="final-stats"></div>
+            <div class="final-stars" id="finalStars"></div>
+            <img src="https://media.giphy.com/media/111ebonMs90YLu/giphy.gif" alt="Celebration">
+            <div style="margin-top:20px">
+                <button class="btn-primary" onclick="restartGame()">🔄 Play Again</button>
+                <button class="btn-secondary" onclick="goHome()">🏠 Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
